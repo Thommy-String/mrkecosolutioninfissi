@@ -1,0 +1,237 @@
+const createContactItem = (id, label, href, meta) => ({
+  id,
+  label,
+  href,
+  meta,
+  layout: 'simple',
+});
+
+export const NAVIGATION = [
+  {
+    id: 'infissi-pvc',
+    label: 'Infissi PVC',
+    children: [
+      {
+        id: 'infissi-pvc-overview',
+        label: 'Tutti i modelli',
+        href: '/prodotti/infissi/pvc',
+        meta: 'Infissi in PVC su misura',
+      },
+      {
+        id: 'infissi-wds-76md',
+        label: 'WDS 76 MD',
+        href: '/prodotti/infissi/pvc',
+        meta: 'Tripla guarnizione, isolamento top',
+        image: '/images/WDS76MD.png',
+        imageAlt: 'Profilo WDS 76 MD',
+      },
+      {
+        id: 'infissi-wds-76ad',
+        label: 'WDS 76 AD',
+        href: '/prodotti/infissi/pvc',
+        meta: 'Profilo in PVC con doppia guarnizione',
+        image: '/images/WDS76AD.jpg',
+        imageAlt: 'Profilo WDS 76 AD',
+      },
+      {
+        id: 'infissi-wds-70',
+        label: 'WDS 70',
+        href: '/prodotti/infissi/pvc',
+        meta: 'Soluzione conveniente e performante',
+        image: '/images/WDS70.jpg',
+        imageAlt: 'Profilo WDS 70',
+      },
+      {
+        id: 'infissi-porte-pvc',
+        label: 'Porta PVC',
+        href: '/prodotti/infissi/porta',
+        meta: 'Porta battente coordinata agli infissi',
+        image: '/images/76Porta.png',
+        imageAlt: 'Porta in PVC',
+      },
+      {
+        id: 'infissi-scorrevole-pvc',
+        label: 'Scorrevole PVC',
+        href: '/prodotti/infissi/scorrevole',
+        meta: 'Grandi luci senza ingombri',
+        image: '/images/76Scorrevole.jpg',
+        imageAlt: 'Porta scorrevole in PVC',
+      },
+    ],
+  },
+  {
+    id: 'infissi-alluminio',
+    label: 'Infissi in Alluminio',
+    children: [
+      {
+        id: 'infissi-alluminio-overview',
+        label: 'Panoramica',
+        href: '/prodotti/infissi/alluminio',
+        meta: 'Infissi slim e resistenti',
+      },
+      {
+        id: 'alumil-s77',
+        label: 'Alumil S77',
+        href: '/prodotti/infissi/alluminio',
+        meta: 'Design minimale e prestazioni elevate',
+        image: '/images/AlumilS77-darkBg.jpg',
+        imageAlt: 'Alumil S77',
+      },
+    ],
+  },
+  {
+    id: 'tapparelle',
+    label: 'Tapparelle',
+    children: [
+      {
+        id: 'tapparelle-tutte',
+        label: 'Tutte le tapparelle',
+        href: '/prodotti/tapparelle',
+        meta: 'Avvolgibili su misura',
+      },
+      {
+        id: 'tapparelle-pvc',
+        label: 'Tapparelle in PVC',
+        href: '/prodotti/tapparelle/pvc',
+        meta: 'Leggere e coibentate',
+        image: 'https://www.windowo.it/data/thumb_cache/_data_prod_img_tapparella_in_alluminio_14x55mm_con_poliuretano_normale_densita_png_r_400_263.png',
+        imageAlt: 'Tapparella in PVC',
+      },
+      {
+        id: 'tapparelle-alluminio',
+        label: 'Tapparelle in alluminio',
+        href: '/prodotti/tapparelle/alluminio',
+        meta: 'Isolamento e sicurezza',
+        image: 'https://www.windowo.it/data/image/Tapparelle/tapparella-alluminio-estruso.jpg',
+        imageAlt: 'Tapparella in alluminio',
+      },
+    ],
+  },
+  {
+    id: 'persiane',
+    label: 'Persiane',
+    children: [
+      {
+        id: 'persiane-tutte',
+        label: 'Tutte le persiane',
+        href: '/prodotti/persiane',
+        meta: 'Gamma completa in alluminio',
+      },
+      {
+        id: 'persiane-alluminio',
+        label: 'Alluminio',
+        href: '/prodotti/persiane/alluminio',
+        meta: 'Zero manutenzione',
+        image: 'https://www.tecnomat.it/pub/media/catalog/product/f/4/e/2/persiana_in_alluminio_marrone_marezzato_ante_x_cm_lxh_10041353_picture.JPG',
+        imageAlt: 'Persiana in alluminio',
+      },
+    ],
+  },
+  {
+    id: 'zanzariere',
+    label: 'Zanzariere',
+    children: [
+      {
+        id: 'zanzariere-panorama',
+        label: 'Tutte le zanzariere',
+        href: '/prodotti/zanzariere',
+        meta: 'Soluzioni per ogni apertura',
+      },
+      {
+        id: 'zanzariere-avvolgibili',
+        label: 'Avvolgibili',
+        href: '/prodotti/zanzariere/avvolgibile',
+        meta: 'Chiusura a molla ammortizzata',
+        image: 'https://www.zanzariere.shop/timg/zanzariera_verticale_molla_spazzolino_click_clack_2023.png/u',
+        imageAlt: 'Zanzariera avvolgibile',
+      },
+      {
+        id: 'zanzariere-plissettate',
+        label: 'Plissettate',
+        href: '/prodotti/zanzariere/plissettata',
+        meta: 'Ingombro minimo, scorrimento fluido',
+        image: 'https://www.zanzariereonline.com/wp-content/uploads/2020/06/Mini-Smart-zanzariera-ingombro-18mm-500x500-1.jpg',
+        imageAlt: 'Zanzariera plissettata',
+      },
+      {
+        id: 'zanzariere-battente',
+        label: 'A battente',
+        href: '/prodotti/zanzariere/battente',
+        meta: 'Ideali per porte finestre',
+        image: '/images/zanzarieraa.png',
+        imageAlt: 'Zanzariera a battente',
+      },
+    ],
+  },
+  {
+    id: 'porte-interne',
+    label: 'Porte interne',
+    children: [
+      {
+        id: 'porte-tutte',
+        label: 'Tutte le porte',
+        href: '/prodotti/porte-interne',
+        meta: 'Soluzioni su misura',
+      },
+      {
+        id: 'porte-battente',
+        label: 'Battenti',
+        href: '/prodotti/porte-interne/battente',
+        meta: 'Classiche e insonorizzate',
+        image: 'https://www.tecnomat.it/pub/media/catalog/product/8/1/2/7/porta_da_interno_battente_bianca_new_contract_effebiquattro_x_cm_lxh_reversibile_25004899_picture.jpg?auto=webp&width=602&height=602&quality=100&bg-color=255,255,255&fit=bounds&format=webp',
+        imageAlt: 'Porta battente',
+      },
+      {
+        id: 'porte-scorrevoli',
+        label: 'Scorrevoli',
+        href: '/prodotti/porte-interne/scorrevole',
+        meta: 'Salvaspazio elegante',
+        image: 'https://bilder.obi-italia.it/5241f7f2-17ff-4d7e-ac94-755fc1d360e3/prZZH/542345_2043_1.jpg',
+        imageAlt: 'Porta scorrevole',
+      },
+      {
+        id: 'porte-filo-muro',
+        label: 'Filo muro',
+        href: '/prodotti/porte-interne/filo-muro',
+        meta: 'Design minimale',
+        image: 'https://www.parquet.disegnarecasa.com/images/stories/virtuemart/product/Porte%20filo%20muro-2.jpg',
+        imageAlt: 'Porta filo muro',
+      },
+    ],
+  },
+  {
+    id: 'cassonetti',
+    label: 'Cassonetti',
+    children: [
+      {
+        id: 'cassonetti-overview',
+        label: 'Cassonetti in PVC',
+        href: '/prodotti/cassonetti',
+        meta: 'Isolamento e finiture coordinate',
+        image: 'https://www.pompeja.it/images/img_blog/081_cassonetto_isolato.jpg',
+        imageAlt: 'Cassonetto coibentato',
+      },
+      {
+        id: 'cassonetti-pvc',
+        label: 'Cassonetti coibentati',
+        href: '/prodotti/cassonetti/pvc',
+        meta: 'Interventi in giornata',
+        image: 'https://www.infinitoserramenti.it/wp-content/uploads/2024/12/cassonetto-bora-per-finestre.png',
+        imageAlt: 'Cassonetto rivestito',
+      },
+    ],
+  },
+];
+
+export const CONTACTS_GROUP = {
+  id: 'contatti',
+  label: 'Contatti',
+  type: 'group',
+  children: [
+    createContactItem('contatti-chiama', 'Chiama 📞', 'tel: +393454573328', 'Parla subito con un consulente'),
+    createContactItem('contatti-mail', 'Scrivici ✉️', 'mailto:info@x-infissi.it', 'Risposta entro 24 ore'),
+    createContactItem('contatti-preventivo', 'Preventivo online ✍🏻', '/preventivo', 'Stima rapida e gratuita'),
+  ],
+};
+
+export default [...NAVIGATION, CONTACTS_GROUP];

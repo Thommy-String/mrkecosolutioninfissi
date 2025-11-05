@@ -1,0 +1,91 @@
+.carouselWrapper {
+  position: relative;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.productCarousel {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;  
+  scroll-snap-type: x mandatory; 
+  
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  
+  align-items: stretch; 
+}
+
+.productCarousel::-webkit-scrollbar {
+  display: none;
+}
+
+.productCarousel > * {
+  scroll-snap-align: start;
+}
+
+/* Stile base per i bottoni di navigazione */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  /* Stile Apple-like */
+  background-color: rgba(255, 255, 255, 0.7); /* Sfondo semi-trasparente */
+  backdrop-filter: blur(8px); /* Effetto sfocatura dietro il bottone (modern browser) */
+  -webkit-backdrop-filter: blur(8px); /* Prefisso per Safari */
+  border: 1px solid rgba(0, 0, 0, 0.05); /* Bordo molto leggero */
+  
+  border-radius: 50%;
+  width: 44px; /* Leggermente più grandi */
+  height: 44px;
+  font-size: 1.6rem; /* Dimensione icona */
+  font-weight: 300; /* Più leggero, non bold */
+  color: #333;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08); /* Ombra più soft */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0; /* Inizialmente nascosti su desktop */
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease; /* Transizioni fluide */
+  pointer-events: none; /* Non intercettano il click quando invisibili */
+}
+
+/* Mostra i bottoni quando si passa il mouse sul carosello o sul wrapper */
+.carouselWrapper:hover .navBtn,
+.carouselWrapper:focus-within .navBtn { /* Utile per accessibilità con tastiera */
+  opacity: 1;
+  pointer-events: auto; /* Re-abilita il click */
+}
+
+.navBtn:hover {
+  background-color: rgba(255, 255, 255, 0.9); /* Più opaco al hover */
+  transform: translateY(-50%) scale(1.05); /* Piccolo effetto di ingrandimento */
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.prev {
+  left: 0px; 
+}
+
+.next {
+  right: 0px; 
+}
+
+/* -------------------------------------- */
+/* Media Queries per nascondere su mobile */
+/* -------------------------------------- */
+
+@media (max-width: 768px) { /* Esempio di breakpoint per mobile */
+  .navBtn {
+    display: none; /* Nasconde i bottoni di navigazione su schermi piccoli */
+  }
+  
+  /* Potresti voler aumentare il padding sui lati del carosello su mobile,
+     dato che non ci sono i bottoni che lo "mangiano" */
+  .productCarousel {
+      padding: 0 10px; /* Esempio */
+  }
+}

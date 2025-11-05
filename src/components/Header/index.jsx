@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import styles from "./index.module.css";
-import logoUrl from '/src/assets/images/x-infissi-logo.webp';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import styles from './index.module.css';
 
 // Helper: force simple layout for specific intents (and similar labels)
 const SIMPLE_KEYWORDS = [
@@ -17,17 +20,23 @@ const normalize = (s = '') =>
     .trim();
 
 const isSimpleEntry = (sub) => {
+  if (!sub?.image) return true;
   if (sub?.layout === 'simple') return true;
   const label = normalize(sub?.label || '');
   return SIMPLE_KEYWORDS.some((kw) => label.startsWith(kw) || label.includes(` ${kw}`));
 };
 
+const isInternalHref = (href) => typeof href === 'string' && href.startsWith('/');
+
 export default function Header({ nav = [] }) {
+  const logoSrc = '/images/x-infissi-logo.webp';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openFlyout, setOpenFlyout] = useState(null); // id della voce aperta (desktop)
   const [openGroupId, setOpenGroupId] = useState(null); // mobile: una sola categoria aperta
   const navRef = useRef(null);
   const closeTimer = useRef(null);
+  const openDelayTimer = useRef(null);
+  const pathname = usePathname();
 
   // chiude mobile quando cambio viewport con resize
   useEffect(() => {
@@ -46,33 +55,67 @@ export default function Header({ nav = [] }) {
       }
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (openDelayTimer.current) {
+        clearTimeout(openDelayTimer.current);
+        openDelayTimer.current = null;
+      }
+      if (closeTimer.current) {
+        clearTimeout(closeTimer.current);
+        closeTimer.current = null;
+      }
+    };
   }, []);
 
-  const openWithCancel = (id) => {
+  const openAfterDelay = (id) => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
-    setOpenFlyout(id);
+    if (openDelayTimer.current) {
+      clearTimeout(openDelayTimer.current);
+    }
+    openDelayTimer.current = setTimeout(() => {
+      setOpenFlyout(id);
+      openDelayTimer.current = null;
+    }, 400);
   };
 
   const scheduleClose = () => {
+    if (openDelayTimer.current) {
+      clearTimeout(openDelayTimer.current);
+      openDelayTimer.current = null;
+    }
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpenFlyout(null), 180);
   };
+
+  useEffect(() => {
+    if (openDelayTimer.current) {
+      clearTimeout(openDelayTimer.current);
+      openDelayTimer.current = null;
+    }
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setOpenFlyout(null);
+    setMobileOpen(false);
+    setOpenGroupId(null);
+  }, [pathname]);
 
   return (
     <header className={styles.header} role="banner">
       <nav className={styles.nav} aria-label="Navigazione principale" ref={navRef}>
         <div className={styles.left}>
-          <a href="/infissi/" className={styles.brand} aria-label="X-Infissi Home">
+          <Link href="/" className={styles.brand} aria-label="X-Infissi Home">
             <img
-              src={logoUrl}
+              src={logoSrc}
               alt="X-Infissi Logo"
               className={styles.logo}
             />
-          </a>
+          </Link>
         </div>
 
         {/* Desktop menu */}
@@ -82,24 +125,47 @@ export default function Header({ nav = [] }) {
               key={item.id}
               className={styles.menuItem}
               style={{ "--i": idx }}
-              onMouseEnter={() => openWithCancel(item.id)}
+              onMouseEnter={() => openAfterDelay(item.id)}
               onMouseLeave={scheduleClose}
             >
-              <button
-                className={styles.menuLink}
-                aria-haspopup={item.children?.length ? "true" : "false"}
-                aria-expanded={openFlyout === item.id}
-                onFocus={() => setOpenFlyout(item.id)}
-              >
-                {item.label}
-              </button>
+              {(() => {
+                const internalHref = isInternalHref(item.href) ? item.href : null;
+                const internalChildHref = item.children?.find((child) => isInternalHref(child?.href))?.href;
+                const fallbackChildHref = item.children?.find((child) => typeof child?.href === 'string')?.href;
+                const primaryHref = internalHref ?? internalChildHref ?? fallbackChildHref ?? '#';
+                const commonProps = {
+                  className: styles.menuLink,
+                  'aria-haspopup': item.children?.length ? 'true' : undefined,
+                  'aria-expanded': item.children?.length ? openFlyout === item.id : undefined,
+                  onFocus: () => setOpenFlyout(item.id),
+                  onClick: () => {
+                    setOpenFlyout(null);
+                    setMobileOpen(false);
+                    setOpenGroupId(null);
+                  },
+                };
+
+                if (isInternalHref(primaryHref)) {
+                  return (
+                    <Link href={primaryHref} {...commonProps}>
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <a href={primaryHref} {...commonProps}>
+                    {item.label}
+                  </a>
+                );
+              })()}
 
               {item.children?.length > 0 && (
                 <div
                   className={`${styles.flyout} ${openFlyout === item.id ? styles.flyoutOpen : ""}`}
                   role="region"
                   aria-label={`Sottocategorie ${item.label}`}
-                  onMouseEnter={() => openWithCancel(item.id)}
+                  onMouseEnter={() => openAfterDelay(item.id)}
                   onMouseLeave={scheduleClose}
                 >
                   <ul className={styles.flyoutList}>
@@ -111,10 +177,16 @@ export default function Header({ nav = [] }) {
                           className={`${styles.flyoutItem} ${isSimple ? styles.flyoutItemSimple : ''}`}
                           style={{ "--i": sIdx }}
                         >
-                          <a
-                            className={`${styles.flyoutLink} ${isSimple ? styles.flyoutLinkSimple : ''}`}
-                            href={sub.href || '#'}
-                          >
+                          {isInternalHref(sub.href) ? (
+                            <Link
+                              href={typeof sub.href === 'string' ? sub.href : '#'}
+                              className={`${styles.flyoutLink} ${isSimple ? styles.flyoutLinkSimple : ''}`}
+                              onClick={() => {
+                                setOpenFlyout(null);
+                                setMobileOpen(false);
+                                setOpenGroupId(null);
+                              }}
+                            >
                             {isSimple ? (
                               // SIMPLE: solo testo, nessuna grid interna, niente immagine
                               <div className={styles.flyoutTextOnly}>
@@ -138,7 +210,42 @@ export default function Header({ nav = [] }) {
                                 </div>
                               </div>
                             )}
-                          </a>
+                            </Link>
+                          ) : (
+                            <a
+                              href={sub.href || '#'}
+                              className={`${styles.flyoutLink} ${isSimple ? styles.flyoutLinkSimple : ''}`}
+                              onClick={() => {
+                                setOpenFlyout(null);
+                                setMobileOpen(false);
+                                setOpenGroupId(null);
+                              }}
+                            >
+                            {isSimple ? (
+                              // SIMPLE: solo testo, nessuna grid interna, niente immagine
+                              <div className={styles.flyoutTextOnly}>
+                                <span className={styles.flyoutTitle}>{sub.label}</span>
+                                {sub.meta ? <span className={styles.flyoutMeta}>{sub.meta}</span> : null}
+                              </div>
+                            ) : (
+                              // RICH: layout 1x2 con immagine a destra
+                              <div className={styles.flyoutContent}>
+                                <div className={styles.flyoutText}>
+                                  <span className={styles.flyoutTitle}>{sub.label}</span>
+                                  {sub.meta && <span className={styles.flyoutMeta}>{sub.meta}</span>}
+                                </div>
+                                <div className={styles.flyoutMedia} aria-hidden="true">
+                                  <img
+                                    src={sub.image}
+                                    alt={sub.imageAlt || ''}
+                                    aria-hidden={sub.imageAlt ? undefined : true}
+                                    className={styles.flyoutImage}
+                                  />
+                                </div>
+                              </div>
+                            )}
+                            </a>
+                          )}
                         </li>
                       );
                     })}
@@ -213,11 +320,16 @@ function MobileGroup({ item, onNavigate, orderIndex = 0, isOpen = false, onToggl
             const hasThumb = !simple && (sub.image || sub.flyoutImage);
             return (
               <li key={sub.id} className={styles.groupItem} style={{ "--i": subIdx }}>
-                <a
-                  href={sub.href || "#"}
-                  className={`${styles.groupLink} ${!hasThumb ? styles.noThumb : ''}`}
-                  onClick={onNavigate}
-                >
+                {(() => {
+                  const internal = isInternalHref(sub.href);
+                  const safeHref = typeof sub.href === 'string' ? sub.href : '#';
+                  if (internal) {
+                    return (
+                      <Link
+                        href={safeHref}
+                        className={`${styles.groupLink} ${!hasThumb ? styles.noThumb : ''}`}
+                        onClick={onNavigate}
+                      >
                   <span className={styles.groupThumb} aria-hidden={true}>
                     {hasThumb && (
                       <img
@@ -233,7 +345,33 @@ function MobileGroup({ item, onNavigate, orderIndex = 0, isOpen = false, onToggl
                     <span className={styles.flyoutTitle}>{sub.label}</span>
                     {sub.meta && <span className={styles.groupMeta}>{sub.meta}</span>}
                   </span>
-                </a>
+                      </Link>
+                    );
+                  }
+                  return (
+                    <a
+                      href={sub.href || '#'}
+                      className={`${styles.groupLink} ${!hasThumb ? styles.noThumb : ''}`}
+                      onClick={onNavigate}
+                    >
+                  <span className={styles.groupThumb} aria-hidden={true}>
+                    {hasThumb && (
+                      <img
+                        src={sub.image || sub.flyoutImage}
+                        alt=""
+                        className={styles.groupThumbImg}
+                        loading="lazy"
+                      />
+                    )}
+                  </span>
+
+                  <span className={styles.groupText}>
+                    <span className={styles.flyoutTitle}>{sub.label}</span>
+                    {sub.meta && <span className={styles.groupMeta}>{sub.meta}</span>}
+                  </span>
+                    </a>
+                  );
+                })()}
               </li>
             );
           })}

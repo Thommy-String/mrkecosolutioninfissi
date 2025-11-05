@@ -1,0 +1,5 @@
+{
+  "/prodotti/[category]/[filter]/page": "app/prodotti/[category]/[filter]/page.js",
+  "/page": "app/page.js",
+  "/prodotti/[category]/page": "app/prodotti/[category]/page.js"
+}

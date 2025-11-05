@@ -1,12 +1,36 @@
 //CategoryCard index.jsx
+import Link from 'next/link';
 import styles from './index.module.css';
+
+const isInternal = (href) => typeof href === 'string' && href.startsWith('/');
+
+const ActionLink = ({ action, className }) => {
+  if (!action?.label) return null;
+  const { href = '#', label } = action;
+  if (isInternal(href)) {
+    return (
+      <Link className={className} href={href}>
+        {label}
+      </Link>
+    );
+  }
+  return (
+    <a className={className} href={href}>
+      {label}
+    </a>
+  );
+};
 
 export default function CategoryCard({
   title = 'Infissi in Alluminio',
   subtitle = 'Sottili. Resistenti. Luminosi.',
-  meta = 'Sopralluogo gratuito • Detrazione 50%',
-  primaryCta = { label: 'Scopri di più', href: '#prodotti' },
-  secondaryCta = { label: 'Calcola preventivo', href: '#preventivo' },
+  meta = null,
+  price = null,
+  cta = null,
+  ctaHref = '#',
+  primaryCta = null,
+  secondaryCta = null,
+  actions = [],
   imageSrc,
   imageAlt = 'Dettaglio infisso',
   variant = 'dark', // 'dark' | 'light'
@@ -22,6 +46,12 @@ export default function CategoryCard({
       ? '#000'
       : '#f5f5f7';
 
+  const [fallbackPrimary, fallbackSecondary] = Array.isArray(actions) ? actions : [];
+  const resolvedPrimary = primaryCta ?? (cta ? { label: cta, href: ctaHref } : fallbackPrimary);
+  const resolvedSecondary = secondaryCta ?? fallbackSecondary;
+  const hasPrimary = Boolean(resolvedPrimary?.label);
+  const hasSecondary = Boolean(resolvedSecondary?.label);
+
   return (
     <section
       className={`${styles.hero} ${variant === 'dark' ? styles.dark : styles.light} ${size === 'sm' ? styles.sm : ''}`}
@@ -35,16 +65,25 @@ export default function CategoryCard({
       <div className={styles.inner}>
         <h1 className={styles.title}>{title}</h1>
         {!hideSubtitle && subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        {price && <p className={styles.price}>{price}</p>}
         {meta && <p className={styles.meta}>{meta}</p>}
 
-        <div className={styles.ctas} role="group" aria-label="Azioni principali">
-          <a className={`${styles.btn} ${styles.btnPrimary}`} href={primaryCta.href}>
-            {primaryCta.label}
-          </a>
-          <a className={`${styles.btn} ${styles.btnGhost}`} href={secondaryCta.href}>
-            {secondaryCta.label}
-          </a>
-        </div>
+        {(hasPrimary || hasSecondary) && (
+          <div className={styles.ctas} role="group" aria-label="Azioni principali">
+            {hasPrimary && (
+              <ActionLink
+                action={resolvedPrimary}
+                className={`${styles.btn} ${styles.btnPrimary}`}
+              />
+            )}
+            {hasSecondary && (
+              <ActionLink
+                action={resolvedSecondary}
+                className={`${styles.btn} ${styles.btnGhost}`}
+              />
+            )}
+          </div>
+        )}
 
         {imageSrc && (
           <div className={styles.imageWrap} aria-hidden="true">

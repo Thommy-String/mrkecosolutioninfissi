@@ -1,10 +1,12 @@
 .hero {
   background: #fafafc; /* sfondo chiaro coerente col resto */
-  padding: 32px 32px 0px 32px;
+  padding: clamp(40px, 8vw, 64px) 16px 0;
 }
 
 .inner {
   max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 22px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -17,27 +19,141 @@
   line-height: 1.2;
   color: #1d1d1f;
   letter-spacing: -0.02em;
+  margin: 0;
 }
 
 .eyebrow {
-    font-weight: 700;
-    color: #b64400;
-    
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(29, 29, 31, 0.32);
+  margin: 0 0 0.2rem;
 }
 
+.eyebrowText {
+  position: relative;
+  color: rgba(29, 29, 31, 0.28);
+  animation: eyebrowFade 2.8s cubic-bezier(0.22, 0.68, 0.42, 1) forwards;
+  text-shadow: none;
+}
+
+.eyebrowText::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 160% at 50% 120%, rgba(182, 68, 0, 0.28), transparent 75%);
+  filter: blur(6px);
+  opacity: 0;
+  animation: eyebrowGlow 2.8s cubic-bezier(0.22, 0.68, 0.42, 1) forwards;
+}
+
+.highlight,
 .pezzo {
     color: #6e6e73;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(29, 29, 31, 0.82);
+  max-width: 640px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.actionBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+
+.actionPrimary {
+  background: rgb(0, 119, 237);
+  color: #fff;
+}
+
+.actionGhost {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,.12);
+  color: inherit;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    margin-left: clamp(24px, 6vw, 72px);
+    margin-right: auto;
+    padding-left: clamp(8px, 2vw, 24px);
+    padding-right: 0;
+    max-width: 1320px;
+  }
 }
   
 @media (max-width: 768px) {
   .title {
     font-size: 32px;
   }
-  .eyebrow { font-size: 12px;}
+  .eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+  }
+  .description { font-size: 16px; }
 }
 
 @media (max-width: 480px) {
   .title {
     font-size: 26px;
+  }
+}
+
+@keyframes eyebrowGlow {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes eyebrowFade {
+  0% {
+    color: rgba(29, 29, 31, 0.28);
+  }
+  45% {
+    color: rgb(182, 68, 0);
+    text-shadow: 0 0 6px rgba(182, 68, 0, 0.25), 0 0 14px rgba(182, 68, 0, 0.18);
+  }
+  100% {
+    color: rgb(182, 68, 0);
+    text-shadow: 0 0 2px rgba(182, 68, 0, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrowText,
+  .eyebrowText::after {
+    animation: none;
+    color: rgb(182, 68, 0);
   }
 }

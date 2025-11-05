@@ -1,18 +1,8 @@
 // src/components/Footer/index.jsx
-import { useState } from "react";
 import styles from "./index.module.css";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-
   const year = new Date().getFullYear();
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    // TODO: integrare con backend/newsletter provider
-    alert("Grazie! Ti aggiorneremo con le novità di X-INFISSI.");
-    setEmail("");
-  };
 
   return (
     <footer className={styles.footer} aria-label="Piè di pagina">
@@ -22,7 +12,7 @@ export default function Footer() {
         <section className={styles.brand} aria-label="Brand">
           <a className={styles.logoLink} href="/" aria-label="Homepage X-INFISSI">
             <img
-              src="./src/assets/images/x-infissi-logo.webp"
+              src="/images/x-infissi-logo.webp"
               alt="X-INFISSI"
               className={styles.logo}
               loading="lazy"
@@ -61,14 +51,12 @@ export default function Footer() {
           <div className={styles.col}>
             <h3 className={styles.colTitle}>Prodotti</h3>
             <ul className={styles.colList}>
-              <li><a href="/prodotti/infissi">Infissi</a></li>
-              <li><a href="/prodotti/finestre">Finestre</a></li>
+              <li><a href="/prodotti/infissi/pvc">Infissi PVC</a></li>
+              <li><a href="/prodotti/infissi/alluminio">Infissi alluminio</a></li>
               <li><a href="/prodotti/tapparelle">Tapparelle</a></li>
               <li><a href="/prodotti/zanzariere">Zanzariere</a></li>
               <li><a href="/prodotti/persiane">Persiane</a></li>
-              <li><a href="/prodotti/porte-garage">Porte garage</a></li>
               <li><a href="/prodotti/porte-interne">Porte interne</a></li>
-              <li><a href="/prodotti/tende">Tende da sole</a></li>
               <li><a href="/prodotti/cassonetti">Cassonetti</a></li>
             </ul>
           </div>

@@ -1,0 +1,380 @@
+/* Stile base del contenitore (Mobile-first) */
+.productOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Spazio tra gli elementi in stack mobile */
+  width: 100%;
+}
+
+/* --- LAYOUT MOBILE (Default) --- */
+
+.mobileHeader {
+  display: flex; /* Visibile su mobile */
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.productBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f56300; /* Arancione Apple "Novità" */
+  text-transform: uppercase;
+}
+
+.productTitle {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1d1d1f; /* Nero Apple */
+}
+
+.productPrice {
+  margin: 0;
+  font-size: 14px;
+  color: #515154; /* Grigio Apple */
+}
+
+/* Nascondi il prezzo nell'header mobile, lo mostriamo separatamente */
+.mobileHeader .productPrice {
+  display: none;
+}
+
+/* Stile Switcher (Mobile) */
+.productSwitcherWrapper {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  align-self: stretch;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+  scrollbar-width: none;
+}
+
+.productSwitcherWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.productSwitcher {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  justify-content: flex-start;
+  padding: 0 10px 0 6px;
+  scroll-padding-left: 6px;
+  min-width: auto;
+  margin-top: 10px;
+}
+
+.productChip {
+  border: none;
+  background: #ededf2;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+.productChip:hover {
+  background: #e1e1e9;
+}
+.productChipActive {
+  background: #1d1d1f;
+  color: #f5f5f7;
+  border: none;
+  font-weight: 600;
+}
+
+/* Stile Prezzo (Mobile) */
+.mobilePrice {
+  margin: 0;
+  font-size: 14px;
+  color: #515154;
+  text-align: center;
+}
+
+.desktopHeader {
+  display: none; /* Nascosto su mobile */
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.galleryColumn {
+  order: 1; /* Galleria prima delle specifiche su mobile */
+}
+
+.specsColumn {
+  order: 2;
+}
+
+/* Galleria (comune) */
+.gallery {
+  position: relative;
+  border-radius: 18px;
+  background: #fbfbfd; /* Sfondo quasi bianco, tipico Apple */
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.galleryViewport {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.galleryViewport img {
+  width: 100%;
+  height: 100%;
+  max-width: 420px; /* Limita dimensione immagine */
+  margin: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .galleryViewport {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+
+  .galleryViewport img {
+    width: 100%;
+    height: auto;
+    max-width: 180px;
+  }
+}
+
+.galleryControls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.galleryDots {
+  display: flex;
+  gap: 8px;
+}
+
+.galleryDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d2d2d7;
+  border: none;
+  cursor: pointer;
+}
+.galleryDotActive {
+  background: #515154;
+}
+
+.colorLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: #515154;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.colorChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.colorChip {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.galleryNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+  font-size: 24px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 10;
+}
+.galleryNav:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+.galleryPrev { left: 16px; }
+.galleryNext { right: 16px; }
+
+/* Specifiche (comune) */
+.heroSpecs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featureList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.featureItem {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 24px 16px;
+  border-bottom: 1px solid #e8e8ed;
+}
+.featureItem:last-child {
+  border-bottom: none;
+}
+
+.featureIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.featureIcon img {
+  max-width: 24px;
+  max-height: 24px;
+  filter: grayscale(1) opacity(0.7);
+}
+
+.featureContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.featureTitle {
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.featureDescription {
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* --- LAYOUT DESKTOP ( sovrascrive mobile) --- */
+@media (min-width: 769px) {
+  .productOverview {
+    display: block;
+    gap: 0;
+  }
+
+  /* Nascondi header, switcher e prezzo mobile */
+  .mobileHeader,
+  .productSwitcherWrapper,
+  .mobilePrice {
+    display: none;
+  }
+  
+  /* Mostra header desktop */
+  .desktopHeader {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  
+  /* Assicurati che il prezzo sia visibile nell'header desktop */
+  .desktopHeader .productPrice {
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Il testo nell'header desktop è allineato a sinistra */
+  .desktopHeader .headerText {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .desktopHeader .productTitle {
+    font-size: 2.5rem;
+  }
+
+  /* Griglia principale a due colonne */
+  .mainContent {
+    display: grid;
+    grid-template-columns: 4fr 5fr; /* Colonna immagine più piccola */
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .galleryColumn {
+    order: 1;
+    position: sticky;
+    top: 20px;
+  }
+  
+  .specsColumn {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gallery {
+    padding: 24px;
+  }
+
+  .galleryViewport img {
+    max-width: none;
+  }
+
+  .heroSpecs {
+    padding-top: 16px;
+  }
+}

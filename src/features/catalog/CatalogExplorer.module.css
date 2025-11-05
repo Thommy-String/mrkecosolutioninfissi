@@ -1,0 +1,136 @@
+.wrapper {
+  padding: clamp(32px, 6vw, 64px) clamp(16px, 6vw, 40px);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: rgba(29, 29, 31, 0.7);
+  max-width: 640px;
+  margin: 0;
+}
+
+.filterScroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filterScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filterBar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: #e9ebf2;
+  border-radius: 999px;
+  padding: 6px;
+  min-height: 52px;
+}
+
+.filterHighlight {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 120px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  transition: transform .24s ease, width .24s ease;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.filterButton {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(29, 29, 31, 0.65);
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .2s ease;
+  white-space: nowrap;
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
+  color: #161618;
+  outline: none;
+}
+
+.filterButtonActive {
+  color: #fff;
+}
+
+.filterButtonActive:hover,
+.filterButtonActive:focus-visible {
+  color: #fff;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 20px;
+  background-color: #f5f6f7;
+  color: #1d1d1f;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.emptyDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(29, 29, 31, 0.7);
+}
+
+@media (max-width: 640px) {
+  .filterScroll {
+    padding-bottom: 8px;
+    margin: 0 -8px;
+    padding-left: 8px;
+  }
+
+  .filterBar {
+    padding: 2px 4px;
+    min-width: 480px;
+    min-height: 40px;
+  }
+
+  .filterHighlight {
+    top: 4px;
+    bottom: 4px;
+  }
+
+  .filterButton {
+    padding: 6px 14px;
+    font-size: 0.88rem;
+  }
+}

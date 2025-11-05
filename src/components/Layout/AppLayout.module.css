@@ -1,0 +1,19 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fafafc;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  padding-bottom: clamp(32px, 6vw, 72px);
+}
+
+.main > * {
+  margin: 0 auto;
+  width: 100%;
+}

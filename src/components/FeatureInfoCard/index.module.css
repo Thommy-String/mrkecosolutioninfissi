@@ -1,0 +1,145 @@
+.featureCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: clamp(32px, 6vw, 52px);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 28px);
+  overflow: hidden;
+  text-align: left;
+  position: relative;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3vw, 20px);
+}
+
+.title {
+  font-size: clamp(1.9rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: #1f2937;
+}
+
+.description {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+  font-weight: 500;
+}
+
+.imageBelowWrapper,
+.imageRightWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imageBelow {
+  max-width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.layoutSide {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(24px, 4vw, 42px);
+}
+
+.layoutSide .contentWrapper {
+  flex: 1;
+}
+
+.imageRightWrapper {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.layoutSideReverse {
+  flex-direction: row-reverse;
+}
+
+.layoutSideReverse .imageRightWrapper {
+  justify-content: flex-start;
+}
+
+.imageRight {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.layoutCover {
+  padding: clamp(48px, 12vw, 96px);
+  color: #f9fafb;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.layoutCover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--feature-cover-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.layoutCover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--feature-cover-overlay, rgba(15, 23, 42, 0.55));
+  z-index: 0;
+}
+
+.layoutCover .contentWrapper {
+  position: relative;
+  z-index: 1;
+  max-width: min(560px, 90%);
+  gap: clamp(16px, 4vw, 28px);
+}
+
+.layoutCover .title {
+  color: #ffffff;
+  text-shadow: 0 6px 18px rgba(15, 23, 42, 0.35), 0 2px 8px rgba(15, 23, 42, 0.3);
+}
+
+.layoutCover .description {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 4px 12px rgba(15, 23, 42, 0.3), 0 1px 6px rgba(15, 23, 42, 0.25);
+}
+
+@media (max-width: 768px) {
+  .featureCard {
+    padding: clamp(26px, 9vw, 40px);
+    gap: 22px;
+  }
+
+  .layoutSide,
+  .layoutSideReverse {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .imageRightWrapper,
+  .imageBelowWrapper {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .imageRight,
+  .imageBelow {
+    max-height: 220px;
+  }
+}

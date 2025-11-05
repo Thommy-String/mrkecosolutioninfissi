@@ -1,33 +1,12 @@
 /*************************
  * CategoryCard — Clean CSS (same visuals, tidier code)
  *************************/
-:root {
-  /* Base dimensions (desktop default) */
-  --hero-height: 750px;
-  --hero-image-height: 500px;
-}
-
-/* =========================
-   Responsive variable tuning
-   ========================= */
-@media (min-width: 641px) and (max-width: 1024px) {
-  :root {
-    --hero-height: 680px;
-    --hero-image-height: 360px;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --hero-height: 820px;
-    --hero-image-height: 560px;
-  }
-}
-
 /* =========================
    Base layout & themes
    ========================= */
 .hero {
+  --hero-height: 750px;
+  --hero-image-height: 500px;
   width: 100%;
   height: var(--hero-height);
   min-height: var(--hero-height);
@@ -94,6 +73,13 @@
 }
 .dark .meta { color: rgba(255, 255, 255, 0.8); }
 .light .meta { color: #1d1d1f; }
+
+.price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: inherit;
+  margin: -0.25rem 0 0.25rem;
+}
 
 /* =========================
    CTAs
@@ -166,6 +152,7 @@
 
 .sm .title { font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; margin-top: 42px; }
 .sm .subtitle { font-size: 18px; line-height: 1.3; }
+.sm .price { font-size: 0.95rem; }
 .sm .meta { font-size: 0.9rem; margin-bottom: 0; }
 .sm .ctas .btn { font-size: 15px; padding: 8px 16px; }
 .sm .imageWrap { height: var(--hero-image-height, 280px); flex: 0 0 var(--hero-image-height, 280px); width: 100%; }
@@ -181,7 +168,7 @@
    Mobile (≤640px)
    ========================= */
 @media (max-width: 640px) {
-  :root {
+  .hero {
     --hero-height: 550px;
     --hero-image-height: 360px;
   }
@@ -234,6 +221,23 @@
     height: var(--hero-image-height-mobile, var(--hero-image-height));
     flex-basis: var(--hero-image-height-mobile, var(--hero-image-height));
     width: 100%;
+  }
+}
+
+/* =========================
+   Responsive variable tuning
+   ========================= */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero {
+    --hero-height: 680px;
+    --hero-image-height: 360px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    --hero-height: 820px;
+    --hero-image-height: 560px;
   }
 }
 
