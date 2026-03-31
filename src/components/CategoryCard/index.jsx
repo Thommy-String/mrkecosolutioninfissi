@@ -32,6 +32,7 @@ export default function CategoryCard({
   secondaryCta = null,
   actions = [],
   imageSrc,
+  videoSrc,
   imageAlt = 'Dettaglio infisso',
   variant = 'dark', // 'dark' | 'light'
   bgColor,
@@ -65,7 +66,16 @@ export default function CategoryCard({
       <div className={styles.inner}>
         <h1 className={styles.title}>{title}</h1>
         {!hideSubtitle && subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        {price && <p className={styles.price}>{price}</p>}
+        {price && (
+          typeof price === 'string' ? (
+            <p className={styles.price}>{price}</p>
+          ) : (
+            <div className={styles.priceGroup}>
+              <span className={styles.priceOriginal}>{price.original}</span>
+              <span className={styles.priceCurrent}>{price.current}</span>
+            </div>
+          )
+        )}
         {meta && <p className={styles.meta}>{meta}</p>}
 
         {(hasPrimary || hasSecondary) && (

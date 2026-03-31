@@ -211,7 +211,7 @@ p {
 /* --- Brand / Payoff --- */
 .Footer_brand__aSQaA { display: grid; grid-gap: 12px; gap: 12px; grid-column: 1 / -1; }
 .Footer_logoLink__teAfc { display: inline-flex; align-items: center; }
-.Footer_logo__4kHnx { width: 140px; height: auto; display: block; }
+.Footer_logo__4kHnx { width: 560px; height: auto; display: block; }
 .Footer_tagline__LQdo7 { font-size: 14px; line-height: 1.5; color: #6e6e73; }
 
 /* --- CTA Row --- */
@@ -395,10 +395,17 @@ p {
 }
 
 .Header_logo__b_4M7 {
-  height: 16px;
+  height: 100px;
   margin-left: 8px;        /* small left margin */
   width: auto;
   display: block;
+}
+
+@media (max-width: 1024px) {
+  .Header_logo__b_4M7 {
+    height: 70px;  /* larger on mobile */
+    width: auto;
+  }
 }
 
 /* Desktop menu */

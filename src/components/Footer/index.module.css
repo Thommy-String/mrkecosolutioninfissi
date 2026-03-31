@@ -24,7 +24,7 @@
 /* --- Brand / Payoff --- */
 .brand { display: grid; gap: 12px; grid-column: 1 / -1; }
 .logoLink { display: inline-flex; align-items: center; }
-.logo { width: 140px; height: auto; display: block; }
+.logo { width: 560px; height: auto; display: block; }
 .tagline { font-size: 14px; line-height: 1.5; color: #6e6e73; }
 
 /* --- CTA Row --- */

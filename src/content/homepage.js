@@ -6,9 +6,9 @@ const tapparelle = '/images/tapparelle.png';
 
 
 export const HERO_CONTENT = {
-  eyebrow: 'DIRETTAMENTE DALLA FABBRICA',
-  title: 'Fornitura e posa di serramenti su misura',
-  highlight: 'a Varese',
+  eyebrow: 'Lentate sul Seveso 🇮🇹 - Via Libertà',
+  title: 'Fabbrica di Serramenti su Misura.',
+  highlight: 'Zero Intermediari.',
 };
 
 export const MACRO_CATEGORIES = [
@@ -37,7 +37,11 @@ export const FEATURED_CATEGORY_CARDS = [
   },
   {
     title: 'Infissi in PVC',
-    subtitle: 'Ampia scelta di modelli e finiture.',
+    subtitle: 'Produzione Interna. Qualità Tedesca.',
+    price: {
+      original: '€450/mq',
+      current: 'da €190/mq',
+    },
     cta: 'Scopri di più',
     ctaHref: '/prodotti/infissi?filter=pvc',
     imageSrc: 'https://www.orvindustrie.it/wp-content/uploads/2024/07/finestra-in-PVC-2260x1260-1.jpg',
@@ -66,7 +70,7 @@ export const GRID_CATEGORY_CARDS = [
     meta: 'Installazione rapida',
     cta: 'Scopri di più',
     ctaHref: '/prodotti/zanzariere',
-    imageSrc: 'https://cdn-it02.markeplay.com/media/images/c43e228275c54b1302049ecd436534449aea5305/image.webp?v=1',
+    imageSrc: 'https://www.batflex.com/wp-content/uploads/2021/11/zanzariere_trixx.png',
     variant: 'light',
     bgColor: '#fff',
     imageHeight: '260px',

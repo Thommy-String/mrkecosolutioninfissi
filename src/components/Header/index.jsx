@@ -29,7 +29,7 @@ const isSimpleEntry = (sub) => {
 const isInternalHref = (href) => typeof href === 'string' && href.startsWith('/');
 
 export default function Header({ nav = [] }) {
-  const logoSrc = '/images/x-infissi-logo.webp';
+  const logoSrc = '/images/logo/MRK-Ecosolution-logo.jpeg';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openFlyout, setOpenFlyout] = useState(null); // id della voce aperta (desktop)
   const [openGroupId, setOpenGroupId] = useState(null); // mobile: una sola categoria aperta

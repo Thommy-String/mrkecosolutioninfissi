@@ -12,8 +12,8 @@ export default function Footer() {
         <section className={styles.brand} aria-label="Brand">
           <a className={styles.logoLink} href="/" aria-label="Homepage X-INFISSI">
             <img
-              src="/images/x-infissi-logo.webp"
-              alt="X-INFISSI"
+              src="/images/logo/MRK-Ecosolution-logo.jpeg"
+              alt="MRK Ecosolution"
               className={styles.logo}
               loading="lazy"
               width="140"
@@ -90,7 +90,7 @@ export default function Footer() {
       <div className={styles.legalBar}>
         <div className={styles.legalInner}>
           <p className={styles.copy}>
-            © {year} X-INFISSI. Tutti i diritti riservati.
+            © {year} EcoSolution MRK. Tutti i diritti riservati.
           </p>
           <ul className={styles.legalLinks}>
             <li><a href="/privacy">Privacy</a></li>

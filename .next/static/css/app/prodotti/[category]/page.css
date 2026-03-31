@@ -2,301 +2,167 @@
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[3]!./src/components/FeatureCard/index.module.css ***!
   \***************************************************************************************************************************************************************************************************************************************************************************************/
 /* ========================================
-   Stile Apple per le Card degli Step
+   Sopralluogo — Clean Apple-style section
    ======================================== */
 
-.FeatureCard_featureSection__9z4Pp {
-  padding: clamp(12px, 3vw, 24px) 20px;
+.FeatureCard_section__ax8Af {
+  padding: clamp(64px, 10vw, 120px) 20px;
   background: #fafafc;
   display: flex;
   justify-content: center;
-
 }
 
-.FeatureCard_surface__cQbWa {
+.FeatureCard_container__Hr455 {
   width: 100%;
-  max-width: 1060px;
-  padding: clamp(32px, 6vw, 56px);
-  border-radius: 28px;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 18px 46px rgba(15, 23, 42, 0.08),
-    0 1px 4px rgba(15, 23, 42, 0.06);
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  grid-gap: clamp(28px, 6vw, 60px);
-  gap: clamp(28px, 6vw, 60px);
-}
-
-/* --- Colonna Sinistra: Testo e CTA (Invariato) --- */
-.FeatureCard_copyColumn__x46SF {
+  max-width: 820px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.FeatureCard_eyebrow__RjA4y {
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  font-weight: 600;
-  color: #6e6e73; /* Grigio Apple */
-}
-
-.FeatureCard_title__vJUtm {
-  margin: 0;
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  font-weight: 600;
-  color: #1d1d1f; /* Nero Apple */
-  line-height: 1.15;
-}
-
-.FeatureCard_subtitle__XaS7Z {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #6e6e73; /* Grigio Apple */
-}
-
-.FeatureCard_ctaRow__dm09O {
-  display: flex;
   align-items: center;
-  gap: 18px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+  text-align: center;
+  gap: 0;
+}
+
+/* Eyebrow */
+.FeatureCard_eyebrow__RjA4y {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #22c55e;
+  margin-bottom: 16px;
+}
+
+/* Title */
+.FeatureCard_title__vJUtm {
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.FeatureCard_titleAccent___XciN {
+  color: #6e6e73;
+}
+
+/* Subtitle */
+.FeatureCard_subtitle__XaS7Z {
+  margin: 0 auto 56px;
+  max-width: 560px;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.65;
+  color: #6e6e73;
+}
+
+/* Steps row */
+.FeatureCard_stepsRow__o_HVF {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 24px;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 56px;
+}
+
+.FeatureCard_stepCard__X2e4X {
+  padding: 32px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  text-align: left;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.FeatureCard_stepCard__X2e4X:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.FeatureCard_stepNumber__yFBhW {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #22c55e;
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.FeatureCard_stepTitle__amBdz {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.FeatureCard_stepDesc__2Gbn7 {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #86868b;
+}
+
+/* CTA group */
+.FeatureCard_ctaGroup__fhmCk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 .FeatureCard_primaryCta__o16Mt {
   display: inline-flex;
-  width: 100%;
   align-items: center;
   justify-content: center;
-  padding: 0 22px;
-  height: 46px;
-  border-radius: 999px;
-  background: #007aff; /* Blu Apple */
-  color: #f8fafc;
-  font-size: 0.96rem;
+  padding: 0 36px;
+  height: 50px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   border: none;
+  cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
 .FeatureCard_primaryCta__o16Mt:hover {
   transform: translateY(-1px);
-  background: #0070e0;
-  box-shadow: 0 12px 22px rgba(0, 122, 255, 0.2);
+  background: #16a34a;
+  box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25);
 }
 
-.FeatureCard_secondaryHint__ssc1V {
-  font-size: 0.92rem;
-  color: rgba(15, 23, 42, 0.55);
-}
-
-.FeatureCard_guaranteeNote__jP_NS {
-  font-size: 0.78rem;
-  color: rgba(15, 23, 42, 0.46);
-}
-
-.FeatureCard_stepsColumn___Wkgj {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.FeatureCard_stepsList__2Hwi2 {
+.FeatureCard_note__vJIj8 {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-gap: 16px;
-  gap: 16px;
+  font-size: 0.8rem;
+  color: #86868b;
 }
-
-.FeatureCard_stepButton__jCLjm {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  grid-gap: 0;
-  gap: 0;
-  border-radius: 22px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: #ffffff;
-  cursor: pointer;
-  text-align: left;
-  transition:
-    border-color 180ms ease,
-    box-shadow 200ms ease,
-    transform 200ms ease;
-  overflow: hidden;
-}
-
-.FeatureCard_stepButton__jCLjm:hover {
-  border-color: rgba(37, 99, 235, 0.3);
-  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.12);
-  transform: translateY(-2px);
-}
-
-.FeatureCard_stepButton__jCLjm:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.4);
-  outline-offset: 4px;
-}
-
-.FeatureCard_stepButtonActive__daP8g {
-  border-color: rgba(37, 99, 235, 0.32);
-  box-shadow: 0 22px 36px rgba(37, 99, 235, 0.16);
-  transform: translateY(-1px);
-}
-
-.FeatureCard_stepContent__6EZ9g {
-  padding: 24px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.FeatureCard_stepHeader__LIsUe {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.FeatureCard_stepIndex__Lh7IJ {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1;
-  color: rgba(148, 163, 184, 0.9);
-  transition: color 200ms ease;
-}
-
-.FeatureCard_stepTitle__amBdz {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.FeatureCard_stepDesc__2Gbn7 {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: rgba(15, 23, 42, 0.6);
-}
-
-.FeatureCard_stepButton__jCLjm:hover .FeatureCard_stepIndex__Lh7IJ,
-.FeatureCard_stepButtonActive__daP8g .FeatureCard_stepIndex__Lh7IJ {
-  color: #1d4ed8;
-}
-
-/* ---
-   CORREZIONE DESKTOP (Risolve il problema a 537px)
---- */
-.FeatureCard_stepImageWrapper__4Ewxp {
-  position: relative; /* FONDAMENTALE: per contenere l'immagine */
-  overflow: hidden; /* FONDAMENTALE: per tagliare l'immagine */
-  min-height: 150px;
-  background: #f5f6fb;
-  /* Aggiungiamo il border-radius qui per coerenza */
-  border-radius: 0 22px 22px 0; 
-}
-/* --- FINE CORREZIONE --- */
-
-
-.FeatureCard_stepImageWrapper__4Ewxp img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.02);
-  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  border-radius: 0; /* Il genitore gestisce i bordi */
-}
-
-.FeatureCard_stepButton__jCLjm:hover .FeatureCard_stepImageWrapper__4Ewxp img,
-.FeatureCard_stepButtonActive__daP8g .FeatureCard_stepImageWrapper__4Ewxp img {
-  transform: scale(1.06);
-}
-
-.FeatureCard_mobileCtaBlock__318RZ {
-  display: none;
-}
-
-.FeatureCard_mobileCta__JMBCw {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 48px;
-  border-radius: 999px;
-  background: #0f172a;
-  color: #f8fafc;
-  font-size: 0.96rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 22px rgba(15, 23, 42, 0.16);
-}
-
 
 /* ========================================
    Responsive
    ======================================== */
 
-@media (max-width: 900px) {
-  .FeatureCard_surface__cQbWa {
+@media (max-width: 700px) {
+  .FeatureCard_section__ax8Af {
+    padding: 56px 16px;
+  }
+
+  .FeatureCard_stepsRow__o_HVF {
     grid-template-columns: 1fr;
-    gap: 36px;
-  }
-}
-
-/* Questo breakpoint è la causa del "balzo" del bottone 
-   e del cambio di layout della card. 
-*/
-@media (max-width: 520px) {
-  .FeatureCard_surface__cQbWa {
-    padding: 32px;
+    gap: 16px;
   }
 
-  .FeatureCard_title__vJUtm {
-    font-size: 1.9rem;
+  .FeatureCard_subtitle__XaS7Z {
+    margin-bottom: 40px;
   }
 
-  /* Il bottone desktop viene nascosto */
-  .FeatureCard_ctaRow__dm09O {
-    display: none;
+  .FeatureCard_stepsRow__o_HVF {
+    margin-bottom: 40px;
   }
 
-  /* Il bottone mobile appare */
-  .FeatureCard_mobileCtaBlock__318RZ {
-    display: block;
-  }
-
-  /* La card cambia layout */
-  .FeatureCard_stepButton__jCLjm {
-    /* Rimuoviamo il padding generale, gestito da stepContent */
-    /* padding: 16px 18px; Causa problemi, meglio 0 */
-    padding: 0; 
-    grid-template-columns: 1.4fr minmax(0, 0.8fr);
-  }
-
-  .FeatureCard_stepContent__6EZ9g {
-    padding: 18px 18px 18px 20px;
-    gap: 8px;
-  }
-
-  .FeatureCard_stepTitle__amBdz {
-    font-size: 0.92rem;
-  }
-
-  .FeatureCard_stepDesc__2Gbn7 {
-    font-size: 0.84rem;
-  }
-
-  .FeatureCard_stepImageWrapper__4Ewxp {
-    min-height: 130px;
-    /* Assicuriamoci che i bordi combacino con la card */
-    border-radius: 0 22px 22px 0; 
+  .FeatureCard_stepCard__X2e4X {
+    padding: 24px 20px;
   }
 }
 /*!***************************************************************************************************************************************************************************************************************************************************************************************!*\
@@ -823,10 +689,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: 12px;
   border: none;
   padding: 12px 24px;
-  background: #0b6cff;
+  background: #22c55e;
   color: #fff;
   font-weight: 600;
   font-size: 16px;
@@ -836,19 +702,19 @@
 }
 
 .PreventivoPopUp_trigger__YeJhq:hover {
-  background: #0857c7;
-  box-shadow: 0 16px 30px rgba(11, 108, 255, 0.22);
+  background: #16a34a;
+  box-shadow: 0 16px 30px rgba(34, 197, 94, 0.22);
   transform: translateY(-1px);
 }
 
 .PreventivoPopUp_triggerSecondary__tjSOW {
-  background: rgba(11, 108, 255, 0.08);
-  color: #0b6cff;
-  border: 1px solid rgba(11, 108, 255, 0.16);
+  background: rgba(34, 197, 94, 0.08);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.16);
 }
 
 .PreventivoPopUp_triggerSecondary__tjSOW:hover {
-  background: rgba(11, 108, 255, 0.12);
+  background: rgba(34, 197, 94, 0.12);
   box-shadow: none;
 }
 

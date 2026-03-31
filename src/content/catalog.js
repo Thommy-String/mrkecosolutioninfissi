@@ -43,7 +43,7 @@ export const PRODUCT_CATEGORIES = [
     name: 'Infissi',
     heading: 'Infissi',
     summary:
-      'Serramenti su misura con posa certificata e squadre interne. Seguiamo rilievi, produzione e installazione in tutta la provincia di Varese.',
+      'Serramenti su misura con posa certificata e squadre interne. Seguiamo rilievi, produzione e installazione in tutta Lombardia',
     template: 'catalog-explorer',
     explorer: {
       defaultFilter: DEFAULT_FILTER_ID,

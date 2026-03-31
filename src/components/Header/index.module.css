@@ -53,10 +53,17 @@
 }
 
 .logo {
-  height: 16px;
+  height: 100px;
   margin-left: 8px;        /* small left margin */
   width: auto;
   display: block;
+}
+
+@media (max-width: 1024px) {
+  .logo {
+    height: 70px;  /* larger on mobile */
+    width: auto;
+  }
 }
 
 /* Desktop menu */

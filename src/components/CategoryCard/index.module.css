@@ -81,6 +81,30 @@
   margin: -0.25rem 0 0.25rem;
 }
 
+.priceGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -0.25rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.priceOriginal {
+  font-size: 0.9rem;
+  color: #ef4444;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  opacity: 0.75;
+}
+
+.priceCurrent {
+  color: #000;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
 /* =========================
    CTAs
    ========================= */
@@ -95,15 +119,15 @@
   font-weight: 400;
   letter-spacing: -0.022em;
   padding: 11px 21px;
-  border-radius: 980px;
+  border-radius: 12px;
   text-align: center;
   text-decoration: none;
   -webkit-font-smoothing: antialiased;
   transition: background .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btnPrimary { background-color: rgb(0, 119, 237); color: #fff; border: 1px solid transparent; }
-.btnPrimary:hover { background-color: #0a63c7; }
+.btnPrimary { background-color: #22c55e; color: #fff; border: 1px solid transparent; }
+.btnPrimary:hover { background-color: #16a34a; }
 .btnGhost { border: 1px solid currentColor; background: transparent; color: inherit; opacity: .95; }
 .btnGhost:hover { opacity: 1; background-color: rgba(0,0,0,.05); }
 .dark .btnGhost { color: #fff; border-color: rgba(255,255,255,.32); }
