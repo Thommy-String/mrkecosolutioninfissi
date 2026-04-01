@@ -23,7 +23,7 @@ export const MONOBLOCCHI_PRODUCTS = [
     modelName: 'SKB Styroterm',
     description:
       'Cassetto quadrato in PVC 260×260 o 300×300 mm con revisione dall\'interno e dall\'esterno. Telo in alluminio o PVC, binari in alluminio o PVC. Larghezza massima 3000 mm.',
-    price: 'Su richiesta',
+    price: 'Prezzo su richiesta',
     types: ['pvc'],
     modalDetails: {
       badge: 'Più venduto',
@@ -74,7 +74,7 @@ export const MONOBLOCCHI_PRODUCTS = [
     modelName: 'Opoterm',
     description:
       'Forma rettangolare con revisione frontale arrotondata opzionale. Corpo in PVC con pannello esterno in alluminio opzionale. Telo alluminio schiuma poliuretanica o PVC. Sportello frontale e dal basso, binari alluminio o PVC. Profondità max telaio 102 mm.',
-    price: 'Su richiesta',
+    price: 'Prezzo su richiesta',
     types: ['pvc', 'alluminio'],
     modalDetails: {
       badge: 'Versatile',
@@ -125,7 +125,7 @@ export const MONOBLOCCHI_PRODUCTS = [
     modelName: 'Elite XT',
     description:
       'Forma rettangolare in PVC con piastra frontale in alluminio opzionale. Telo alluminio schiuma poliuretanica o PVC. Guide in alluminio o PVC. Ispezione dal basso e dall\'esterno.',
-    price: 'Su richiesta',
+    price: 'Prezzo su richiesta',
     types: ['pvc', 'alluminio'],
     modalDetails: {
       badge: 'Premium',
@@ -171,9 +171,7 @@ export const MONOBLOCCHI_PRODUCTS = [
 ];
 
 export const MONOBLOCCHI_FILTERS = [
-  { id: 'all', label: 'Tutti' },
-  { id: 'pvc', label: 'PVC' },
-  { id: 'alluminio', label: 'Alluminio' },
+  { id: 'all', label: 'Tutte' },
 ];
 
 export const MONOBLOCCHI_ADVANTAGES = {
