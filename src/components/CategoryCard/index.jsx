@@ -40,6 +40,7 @@ export default function CategoryCard({
   imageHeight = null,
   imageHeightMobile = null,
   hideSubtitle = false,
+  logos = null,
 }) {
   const background = bgColor
     ? bgColor
@@ -102,6 +103,14 @@ export default function CategoryCard({
               alt={imageAlt}
               className={styles.image}
             />
+          </div>
+        )}
+
+        {logos && logos.length > 0 && (
+          <div className={styles.logosRow}>
+            {logos.map((logo, i) => (
+              <img key={i} src={logo} alt="" className={styles.logoIcon} loading="lazy" />
+            ))}
           </div>
         )}
       </div>

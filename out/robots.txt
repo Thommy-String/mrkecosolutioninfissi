@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://www.ecosolutionsas.com/mrkinfissi/sitemap.xml

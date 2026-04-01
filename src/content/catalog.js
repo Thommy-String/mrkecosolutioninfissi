@@ -34,6 +34,12 @@ import {
   CASSONETTI_FILTERS,
   CASSONETTI_ADVANTAGES,
 } from './cassonetti';
+import {
+  MONOBLOCCHI_FEATURES,
+  MONOBLOCCHI_PRODUCTS,
+  MONOBLOCCHI_FILTERS,
+  MONOBLOCCHI_ADVANTAGES,
+} from './monoblocchi';
 
 const DEFAULT_FILTER_ID = 'all';
 
@@ -60,7 +66,7 @@ export const PRODUCT_CATEGORIES = [
     filterSeo: {
       title: '{heading}: {filter}',
       description:
-        '{heading} {filterLower} con posa certificata e supporto completo. Consulenza dedicata e assistenza rapida X-INFISSI.',
+        '{heading} {filterLower} con posa certificata e supporto completo. Consulenza dedicata e assistenza rapida MRK Ecosolution.',
     },
   },
   {
@@ -85,7 +91,7 @@ export const PRODUCT_CATEGORIES = [
     filterSeo: {
       title: '{heading}: {filter}',
       description:
-        'Tapparelle {filterLower} con motorizzazioni, isolamento e installazione certificata. Preventivi rapidi X-INFISSI.',
+        'Tapparelle {filterLower} con motorizzazioni, isolamento e installazione certificata. Preventivi rapidi MRK Ecosolution.',
     },
   },
   {
@@ -155,12 +161,12 @@ export const PRODUCT_CATEGORIES = [
     seo: {
       title: 'Porte interne battenti, scorrevoli e filo muro',
       description:
-        'Soluzioni per porte interne complete di controtelai, accessori smart e posa professionale. Assistenza dedicata X-INFISSI.',
+        'Soluzioni per porte interne complete di controtelai, accessori smart e posa professionale. Assistenza dedicata MRK Ecosolution.',
     },
     filterSeo: {
       title: '{heading}: {filter}',
       description:
-        'Porte interne {filterLower} con finiture coordinate e posa certificata. Progettazione su misura con consulenti X-INFISSI.',
+        'Porte interne {filterLower} con finiture coordinate e posa certificata. Progettazione su misura con consulenti MRK Ecosolution.',
     },
   },
   {
@@ -180,12 +186,37 @@ export const PRODUCT_CATEGORIES = [
     seo: {
       title: 'Cassonetti coibentati in PVC',
       description:
-        'Cassonetti isolati in PVC con rivestimenti personalizzati e guarnizioni antispiffero. Installazione professionale X-INFISSI.',
+        'Cassonetti isolati in PVC con rivestimenti personalizzati e guarnizioni antispiffero. Installazione professionale MRK Ecosolution.',
     },
     filterSeo: {
       title: '{heading}: {filter}',
       description:
         'Cassonetti {filterLower} con isolamento certificato e finiture coordinate agli ambienti interni.',
+    },
+  },
+  {
+    slug: 'monoblocchi',
+    name: 'Monoblocchi',
+    heading: 'Monoblocchi tapparella su misura',
+    summary:
+      'Cassonetti monoblocco integrati con tapparella, guide e isolamento termico. Misurazione, produzione e posa con squadre interne.',
+    template: 'catalog-explorer',
+    explorer: {
+      defaultFilter: DEFAULT_FILTER_ID,
+      filters: MONOBLOCCHI_FILTERS,
+      products: MONOBLOCCHI_PRODUCTS,
+      features: MONOBLOCCHI_FEATURES,
+    },
+    advantages: MONOBLOCCHI_ADVANTAGES,
+    seo: {
+      title: 'Monoblocchi tapparella su misura in PVC e alluminio',
+      description:
+        'Monoblocchi con tapparella integrata, isolamento termico e guide di scorrimento. Installazione in giornata senza opere murarie.',
+    },
+    filterSeo: {
+      title: '{heading}: {filter}',
+      description:
+        'Monoblocchi {filterLower} con isolamento certificato, tapparella integrata e posa professionale.',
     },
   },
 ];

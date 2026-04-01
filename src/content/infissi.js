@@ -1,10 +1,12 @@
-const AlumilS77 = '/images/AlumilS77-darkBg.jpg';
-const idealNeoAD = '/images/aluplastNeo/neo_ad_fv_niska_rama_03_warianty_zlozen_profili_736x888px_698d9340c58d33_43150062.jpg.jpg.webp';
-const idealNeoMD = '/images/aluplastNeo/IdealNeoMD.webp';
-const energetoNeoMDFV = '/images/aluplastNeo/energetoNeoMD.webp';
-const energetoNeoMDFB = '/images/aluplastNeo/energeto neo rivestitaMD.webp';
-const Scorrevole = '/images/76Scorrevole.jpg';
-const Porta = '/images/76Porta.png';
+import { withBase } from '../utils/basePath';
+
+const AlumilS77 = withBase('/images/AlumilS77-darkBg.jpg');
+const idealNeoAD = withBase('/images/aluplastNeo/neo_ad_fv_niska_rama_03_warianty_zlozen_profili_736x888px_698d9340c58d33_43150062.jpg.jpg.webp');
+const idealNeoMD = withBase('/images/aluplastNeo/IdealNeoMD.webp');
+const energetoNeoMDFV = withBase('/images/aluplastNeo/energetoNeoMD.webp');
+const energetoNeoMDFB = withBase('/images/aluplastNeo/energeto neo rivestitaMD.webp');
+const Scorrevole = withBase('/images/76Scorrevole.jpg');
+const Porta = withBase('/images/76Porta.png');
 
 
 export const featuresData = [];
@@ -23,14 +25,14 @@ const commonPvcColors = [
 ];
 
 const INFISSI_ICONS = {
-  material: '/images/icons/materiale.png',
-  width: '/images/icons/spessore.png',
-  chambers: '/images/icons/camere.png',
-  gaskets: '/images/icons/guarnizione.png',
-  glass: '/images/icons/vetro.png',
-  thermal: '/images/icons/trasmittanza.png',
-  variants: '/images/icons/versioni.png',
-  security: '/images/icons/ferramenta.png',
+  material: withBase('/images/icons/materiale.png'),
+  width: withBase('/images/icons/spessore.png'),
+  chambers: withBase('/images/icons/camere.png'),
+  gaskets: withBase('/images/icons/guarnizione.png'),
+  glass: withBase('/images/icons/vetro.png'),
+  thermal: withBase('/images/icons/trasmittanza.png'),
+  variants: withBase('/images/icons/versioni.png'),
+  security: withBase('/images/icons/ferramenta.png'),
   motion: 'https://cdn-icons-png.flaticon.com/512/709/709496.png',
   colors: 'https://cdn-icons-png.flaticon.com/512/3595/3595455.png',
   optional: 'https://cdn-icons-png.flaticon.com/512/992/992807.png',
@@ -185,20 +187,20 @@ export const INFISSI_PRODUCTS = [
     id: '76-Porta',
     imageUrl: Porta,
     colors: commonPvcColors,
-    modelName: '76 Porta',
+    modelName: '76 Portoncino',
     description: 'Profilo in PVC con doppia guarnizione.',
     price: 'A partire da € 190',
     types: ['pvc', 'porta'],
     modalDetails: {
-      title: '76 Porta battente',
+      title: '76 Portoncino',
       subtitle: 'Anta rinforzata per ingressi e balconi ad uso intensivo.',
       price: 'Da € 190 montato',
       image: Porta,
       gallery: [Porta],
       colors: commonPvcColors,
       features: [
-        { id: 'materiale', title: 'PVC', description: 'rinforzato con profili dedicati per porta battente.', icon: INFISSI_ICONS.material },
-        { id: 'larghezza', title: 'Profilo 76 mm', description: 'per porte battenti con soglia termica.', icon: INFISSI_ICONS.width },
+        { id: 'materiale', title: 'PVC', description: 'rinforzato con profili dedicati per portoncino.', icon: INFISSI_ICONS.material },
+        { id: 'larghezza', title: 'Profilo 76 mm', description: 'per portoncino con soglia termica.', icon: INFISSI_ICONS.width },
         { id: 'camere', title: '4 camere', description: 'rinforzate per supportare ante pesanti.', icon: INFISSI_ICONS.chambers },
         { id: 'guarnizioni', title: 'Doppia guarnizione', description: '2 guarnizioni continue con soglia isolante integrata.', icon: INFISSI_ICONS.gaskets },
         { id: 'vetro', title: 'Vetro camera', description: 'Fino a 48 mm, disponibili stratificati anti infortunio.', icon: INFISSI_ICONS.glass },
@@ -240,7 +242,7 @@ export const INFISSI_FILTERS = [
   { id: 'all', label: 'Tutti' },
   { id: 'pvc', label: 'PVC' },
   { id: 'alluminio', label: 'Alluminio' },
-  { id: 'porta', label: 'Porta battente' },
+  { id: 'porta', label: 'Portoncino' },
   { id: 'scorrevole', label: 'Porta scorrevole' },
 ];
 

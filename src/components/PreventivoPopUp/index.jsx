@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import ProductOverview from './ProductOverview';
+import { withBase } from '../../utils/basePath';
 import styles from './index.module.css';
 
 const PROJECT_TIMING_OPTIONS = [
@@ -697,7 +698,7 @@ function PreventivoPopUp({
                   <a className={styles.callCta} href="tel:+390000000000">
                     Chiama per sopralluogo
                     <span className={styles.techAvatar} aria-hidden="true">
-                      <img src="/images/tecnico.jpg" alt="Tecnico X-Infissi" />
+                      <img src={withBase("/images/tecnico.jpg")} alt="Tecnico X-Infissi" />
                     </span>
                   </a>
                 </div>

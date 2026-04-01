@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { withBase } from '../../utils/basePath';
 import styles from './index.module.css';
 
 // Helper: force simple layout for specific intents (and similar labels)
@@ -29,7 +30,7 @@ const isSimpleEntry = (sub) => {
 const isInternalHref = (href) => typeof href === 'string' && href.startsWith('/');
 
 export default function Header({ nav = [] }) {
-  const logoSrc = '/images/logo/MRK-Ecosolution-logo.jpeg';
+  const logoSrc = withBase('/images/logo/MRK-Ecosolution-logo.jpeg');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openFlyout, setOpenFlyout] = useState(null); // id della voce aperta (desktop)
   const [openGroupId, setOpenGroupId] = useState(null); // mobile: una sola categoria aperta

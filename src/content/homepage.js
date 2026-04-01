@@ -1,8 +1,10 @@
-const TAPPARELLE_IMAGE = '/images/tapparelle.png';
-const ALUMIL_S77_IMAGE = '/images/AlumilS77Dark.png';
-const PVC_THUMB = '/images/WDS76MD.png';
-const ALLUMINIO_THUMB = '/images/AlumilS77-darkBg.jpg';
-const tapparelle = '/images/tapparelle.png';
+import { withBase } from '../utils/basePath';
+
+const TAPPARELLE_IMAGE = withBase('/images/tapparelle.png');
+const ALUMIL_S77_IMAGE = withBase('/images/AlumilS77Dark.png');
+const PVC_THUMB = withBase('/images/WDS76MD.png');
+const ALLUMINIO_THUMB = withBase('/images/AlumilS77-darkBg.jpg');
+const tapparelle = withBase('/images/tapparelle.png');
 
 
 export const HERO_CONTENT = {
@@ -17,25 +19,14 @@ export const MACRO_CATEGORIES = [
   { title: 'Infissi alluminio', image: 'https://www.sistemaberneschi.it/wp-content/uploads/2025/03/finstral-finestre-alluminio-berneschi-infissi-arezzo.png', href: '/prodotti/infissi?filter=alluminio' },
   { title: 'Persiane', image: 'https://demo.puntopersiane.it/wp-content/uploads/2023/06/PIEMONTESE.png', href: '/prodotti/persiane' },
   { title: 'Tapparelle', image: tapparelle, href: '/prodotti/tapparelle' },
-  { title: 'Zanzariere', image: 'https://cdn-it02.markeplay.com/media/images/c43e228275c54b1302049ecd436534449aea5305/image.webp?v=1', href: '/prodotti/zanzariere' },
+  { title: 'Zanzariere', image: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fs%2Fi%2Fsilver_01b_1677086637.jpg&w=3840&q=75', href: '/prodotti/zanzariere' },
   { title: 'Cassonetti PVC', image: 'https://www.infinitoserramenti.it/wp-content/uploads/2024/12/cassonetto-bora-per-finestre.png', href: '/prodotti/cassonetti' },
+  { title: 'Monoblocchi', image: withBase('/images/tapparelle-monoblocco/SKB Styroterm.png'), href: '/prodotti/monoblocchi' },
   { title: 'Porte interne', image: 'https://www.scaliahomedesign.it/userfiles/image/scalia-home-design-porte-finestre-custonaci-trapani-porte-interne-double.png?1545906829170', href: '/prodotti/porte-interne' },
 ];
 
 export const FEATURED_CATEGORY_CARDS = [
-  {
-    title: 'Alumil S77',
-    subtitle: 'Alluminio trattato. Massima durata.',
-    meta: 'Su misura. Resistenza estrema.',
-    cta: 'Scopri di più',
-    ctaHref: '/prodotti/infissi?filter=alluminio',
-    imageSrc: ALUMIL_S77_IMAGE,
-    variant: 'dark',
-    bgColor: '#000000',
-    imageHeight: '530px',
-    imageHeightMobile: '350px',
-  },
-  {
+   {
     title: 'Infissi in PVC',
     subtitle: 'Produzione Interna. Qualità Tedesca.',
     price: {
@@ -48,8 +39,25 @@ export const FEATURED_CATEGORY_CARDS = [
     variant: 'light',
     bgColor: '#ffffff',
     imageHeight: '370px',
-    imageHeightMobile: '290px',
+    imageHeightMobile: '240px',
+    logos: [
+      'https://www.aikondistribution.it/thumbs/4/45588458a03a8a3f6b244d9207cb961e_png_6c86adde67690bba246221fbc43ea486.png',
+      'https://cdn.freebiesupply.com/logos/large/2x/veka-logo-png-transparent.png',
+    ],
   },
+  {
+    title: 'Alumil S77',
+    subtitle: 'Alluminio trattato. Massima durata.',
+    meta: 'Su misura. Resistenza estrema.',
+    cta: 'Scopri di più',
+    ctaHref: '/prodotti/infissi?filter=alluminio',
+    imageSrc: ALUMIL_S77_IMAGE,
+    variant: 'dark',
+    bgColor: '#000000',
+    imageHeight: '530px',
+    imageHeightMobile: '350px',
+  },
+ 
   {
     title: 'Tapparelle',
     subtitle: 'Protezione e comfort.',
@@ -61,6 +69,18 @@ export const FEATURED_CATEGORY_CARDS = [
     imageHeight: '370px',
     imageHeightMobile: '320px',
   },
+  {
+    title: 'Monoblocchi',
+    subtitle: 'Cassonetto e tapparella integrati.',
+    meta: 'Installazione in giornata',
+    cta: 'Scopri di più',
+    ctaHref: '/prodotti/monoblocchi',
+    imageSrc: withBase('/images/tapparelle-monoblocco/SKB Styroterm.png'),
+    variant: 'light',
+    bgColor: '#f5f5f5',
+    imageHeight: '370px',
+    imageHeightMobile: '280px',
+  },
 ];
 
 export const GRID_CATEGORY_CARDS = [
@@ -70,7 +90,7 @@ export const GRID_CATEGORY_CARDS = [
     meta: 'Installazione rapida',
     cta: 'Scopri di più',
     ctaHref: '/prodotti/zanzariere',
-    imageSrc: 'https://www.batflex.com/wp-content/uploads/2021/11/zanzariere_trixx.png',
+    imageSrc: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fs%2Fi%2Fsilver_01b_1677086637.jpg&w=3840&q=75',
     variant: 'light',
     bgColor: '#fff',
     imageHeight: '260px',

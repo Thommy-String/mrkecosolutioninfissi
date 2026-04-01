@@ -39,7 +39,7 @@ export const PERSIANE_PRODUCTS = [
     imageUrl: 'https://www.tecnomat.it/pub/media/catalog/product/f/4/e/2/persiana_in_alluminio_marrone_marezzato_ante_x_cm_lxh_10041353_picture.JPG',
     colors: ['#6d4c41', '#a1887f', '#555'],
     tag: 'Zero manutenzione',
-    modelName: 'Persiana Alluminio Termica',
+    modelName: 'Persiana Alluminio',
     description: 'Lamelle regolabili in alluminio estruso, verniciatura a polveri e guarnizioni antivibrazione.',
     price: 'Prezzo su progetto',
     types: ['alluminio'],
@@ -83,30 +83,7 @@ export const PERSIANE_PRODUCTS = [
       ],
     },
   },
-  {
-    id: 'persiana-alluminio-pieno',
-    imageUrl: 'https://www.persianeinfissi.it/sites/default/files/2017-10/persiane%20alluminio.jpg',
-    colors: ['#5a6c7d', '#a7b3bf', '#eceff4'],
-    tag: 'Protezione massima',
-    modelName: 'Persiana Alluminio a stecche fisse',
-    description: 'Stecche fisse ad alta resistenza, sistema antistrappo e accessori anticorrosione.',
-    price: 'Prezzo su progetto',
-    types: ['alluminio'],
-    modalDetails: {
-      title: 'Persiana a stecche fisse',
-      subtitle: 'Soluzione classica con lamelle chiuse e massima privacy.',
-      price: 'Progetto su misura',
-      image: 'https://www.persianeinfissi.it/sites/default/files/2017-10/persiane%20alluminio.jpg',
-      gallery: ['https://www.persianeinfissi.it/sites/default/files/2017-10/persiane%20alluminio.jpg'],
-      colors: ['#5a6c7d', '#a7b3bf', '#eceff4'],
-      features: [
-        { id: 'spessore', title: 'Stecche spessore 2 mm', description: 'Alluminio estruso con rinforzi longitudinali anti torsione.', icon: PERSIANE_ICONS.frame },
-        { id: 'sicurezza', title: 'Serrature multipunto', description: 'Sistema antistrappo e puntali in nylon rinforzato.', icon: PERSIANE_ICONS.security },
-        { id: 'installazione', title: 'Montaggio su controtelaio', description: 'Disponibile con telaio fisso, cardini a muro o staffe regolabili.', icon: PERSIANE_ICONS.accessories },
-        { id: 'colori', title: 'Palette ampia', description: 'Integrazione perfetta con infissi grazie a colori RAL o legno goffrato.', icon: PERSIANE_ICONS.finish },
-      ],
-    },
-  },
+ 
 ];
 
 export const PERSIANE_FILTERS = [

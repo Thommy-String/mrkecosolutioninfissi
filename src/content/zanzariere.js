@@ -11,7 +11,7 @@ const ZANZARIERE_ICONS = {
 export const ZANZARIERE_PRODUCTS = [
   {
     id: 'zanzariera-avvolgibile',
-    imageUrl: 'https://www.zanzariere.shop/timg/zanzariera_verticale_molla_spazzolino_click_clack_2023.png/u',
+    imageUrl: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fs%2Fi%2Fsilver_01b_1677086637.jpg&w=3840&q=75',
     colors: ['#dfe4ea', '#ced6e0', '#a4b0be'],
     tag: 'Universale',
     modelName: 'Zanzariera Avvolgibile',
@@ -23,8 +23,8 @@ export const ZANZARIERE_PRODUCTS = [
       title: 'Zanzariera avvolgibile',
       subtitle: 'Cassonetto compatto con chiusura magnetica invisibile.',
       price: 'Da € 140 installata',
-      image: 'https://www.zanzariere.shop/timg/zanzariera_verticale_molla_spazzolino_click_clack_2023.png/u',
-      gallery: ['https://www.zanzariere.shop/timg/zanzariera_verticale_molla_spazzolino_click_clack_2023.png/u'],
+      image: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fs%2Fi%2Fsilver_01b_1677086637.jpg&w=3840&q=75',
+      gallery: ['https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fs%2Fi%2Fsilver_01b_1677086637.jpg&w=3840&q=75'],
       colors: ['#dfe4ea', '#ced6e0', '#a4b0be'],
       features: [
         { id: 'cassonetto', title: 'Cassonetto 40 mm', description: 'Ingombro ridotto con frizione rallentata anti urto.', icon: ZANZARIERE_ICONS.cassette },
@@ -36,7 +36,7 @@ export const ZANZARIERE_PRODUCTS = [
   },
   {
     id: 'zanzariera-plissé',
-    imageUrl: 'https://www.zanzariereonline.com/wp-content/uploads/2020/06/Mini-Smart-zanzariera-ingombro-18mm-500x500-1.jpg',
+    imageUrl: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fp%2Fl%2Fplatinum_02_a_2_1677086305.jpg&w=3840&q=75',
     colors: ['#f8f9fa', '#adb5bd', '#343a40'],
     tag: 'Salvaspazio',
     modelName: 'Zanzariera Plissettata',
@@ -47,8 +47,8 @@ export const ZANZARIERE_PRODUCTS = [
       title: 'Zanzariera plissettata',
       subtitle: 'Guida a pavimento da 7 mm, ideale per portefinestre.',
       price: 'Da € 220 installata',
-      image: 'https://www.zanzariereonline.com/wp-content/uploads/2020/06/Mini-Smart-zanzariera-ingombro-18mm-500x500-1.jpg',
-      gallery: ['https://www.zanzariereonline.com/wp-content/uploads/2020/06/Mini-Smart-zanzariera-ingombro-18mm-500x500-1.jpg'],
+      image: 'https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fp%2Fl%2Fplatinum_02_a_2_1677086305.jpg&w=3840&q=75',
+      gallery: ['https://www.noflystore.it/_next/image?url=https%3A%2F%2Fbe.noflystore.com%2Fmedia%2Fcatalog%2Fproduct%2Fp%2Fl%2Fplatinum_02_a_2_1677086305.jpg&w=3840&q=75'],
       colors: ['#f8f9fa', '#adb5bd', '#343a40'],
       features: [
         { id: 'guida', title: 'Guida bassa 7 mm', description: 'Accesso senza barriere, ideale per bambini e persone anziane.', icon: ZANZARIERE_ICONS.passage },

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import CatalogExplorer, { DEFAULT_FILTER } from './CatalogExplorer';
 import Vantaggi from '../../components/Vantaggi';
 import FeatureCard from '../../components/FeatureCard';
+import Showroom from '../../components/Showroom';
 import styles from './CategoryPageContent.module.css';
 
 const isInternalHref = (href) => typeof href === 'string' && href.startsWith('/');
@@ -44,6 +45,7 @@ export default function CategoryPageContent({ category, initialFilter }) {
           />
         )}
         <FeatureCard />
+        <Showroom />
       </>
     );
   }

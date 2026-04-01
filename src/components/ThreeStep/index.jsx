@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { withBase } from '../../utils/basePath';
 import styles from './index.module.css';
 
 const stepsData = [
@@ -8,19 +9,19 @@ const stepsData = [
     index: 0,
     title: 'Fissa un giorno',
     subtitle: 'Scegli una data comoda. Arriviamo puntuali, gratuitamente.',
-    image: '/images/tecnico.jpg',
+    image: withBase('/images/tecnico.jpg'),
   },
   {
     index: 1,
     title: 'Sopralluogo',
     subtitle: 'Il tecnico misura e risponde ai tuoi dubbi, senza impegno.',
-    image: '/images/sopralluogoTecnico.jpg',
+    image: withBase('/images/sopralluogoTecnico.jpg'),
   },
   {
     index: 2,
     title: 'Preventivo chiaro',
     subtitle: 'Ricevi il preventivo entro 12 ore, trasparente e dettagliato.',
-    image: '/images/preventivoScreen.png',
+    image: withBase('/images/preventivoScreen.png'),
   },
 ];
 

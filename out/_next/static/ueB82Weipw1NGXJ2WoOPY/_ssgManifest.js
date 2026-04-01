@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fprodotti\u002F[category]","\u002Fprodotti\u002F[category]\u002F[filter]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

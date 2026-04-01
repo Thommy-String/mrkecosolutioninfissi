@@ -8,7 +8,7 @@ export const metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Infissi, finestre e serramenti con posa certificata: scopri i servizi X-INFISSI con consulenza dedicata e prodotti su misura.',
+    'Serramenti su misura con posa certificata: infissi, tapparelle, persiane e zanzariere. Scopri i servizi MRK Ecosolution con consulenza dedicata.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -16,7 +16,7 @@ export const metadata = {
   openGraph: {
     title: `${SITE_NAME} | Serramenti e posa professionale`,
     description:
-      'Infissi, finestre e serramenti con posa certificata: scopri i servizi X-INFISSI con consulenza dedicata e prodotti su misura.',
+      'Serramenti su misura con posa certificata: infissi, tapparelle, persiane e zanzariere. Scopri i servizi MRK Ecosolution con consulenza dedicata.',
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: 'it_IT',

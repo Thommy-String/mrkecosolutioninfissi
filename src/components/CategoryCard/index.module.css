@@ -134,6 +134,24 @@
 .dark .btnGhost:hover { background-color: rgba(255,255,255,.12); }
 
 /* =========================
+   Logos row
+   ========================= */
+.logosRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.logoIcon {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  opacity: 1;
+}
+
+/* =========================
    Image area
    ========================= */
 .imageWrap {
